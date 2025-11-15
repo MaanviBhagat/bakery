@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Dreams Bakery ♡</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+            overflow-x: hidden;
+            background: #fff5f8;
+        }
+
+        .scene {
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exterior {
+            height: 100vh;
+            background: linear-gradient(to bottom, #87CEEB 0%, #ffb6d9 50%, #ffd6e8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: transform 0.5s ease, filter 0.5s ease;
+        }
+
+        .sun {
+            position: absolute;
+            top: 50px;
+            right: 100px;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, #fff9e6 0%, #ffe066 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 60px rgba(255, 224, 102, 0.8);
+            animation: shine 3s ease-in-out infinite;
+        }
+
+        @keyframes shine {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .clouds {
+            position: absolute;
+            top: 10%;
+            width: 100%;
+            height: 200px;
+        }
+
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+            opacity: 0.9;
+            animation: float 20s infinite ease-in-out;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .cloud:nth-child(1) {
+            width: 100px;
+            height: 40px;
+            left: 10%;
+            top: 20px;
+        }
+
+        .cloud:nth-child(1)::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 10px;
+        }
+
+        .cloud:nth-child(1)::after {
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            right: 10px;
+        }
+
+        .cloud:nth-child(2) {
+            width: 150px;
+            height: 50px;
+            left: 60%;
+            top: 60px;
+            animation-delay: -5s;
+        }
+
+        .cloud:nth-child(2)::before {
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            left: 20px;
+        }
+
+        .cloud:nth-child(2)::after {
+            width: 70px;
+            height: 70px;
+            top: -35px;
+            right: 20px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0); }
+            50% { transform: translateY(-20px) translateX(20px); }
+        }
+
+        .ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(to bottom, #a8e6a1 0%, #7fd77a 100%);
+            border-top: 5px solid #6bc963;
+        }
+
+        .flowers {
+            position: absolute;
+            bottom: 150px;
+            width: 100%;
+            height: 50px;
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 30px;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        .flower:nth-child(1) { left: 15%; bottom: 0; }
+        .flower:nth-child(2) { left: 25%; bottom: 10px; animation-delay: -0.5s; }
+        .flower:nth-child(3) { left: 70%; bottom: 5px; animation-delay: -1s; }
+        .flower:nth-child(4) { left: 85%; bottom: 0; animation-delay: -1.5s; }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .storefront {
+            position: relative;
+            width: 700px;
+            height: 550px;
+            background: linear-gradient(135deg, #ffb3d9 0%, #ffc9e3 100%);
+            border-radius: 30px 30px 0 0;
+            box-shadow: 0 20px 80px rgba(0,0,0,0.3);
+            z-index: 10;
+            border: 8px solid #ff85b3;
+            border-bottom: none;
+        }
+
+        .roof {
+            position: absolute;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 380px solid transparent;
+            border-right: 380px solid transparent;
+            border-bottom: 100px solid #ff6b9d;
+            filter: drop-shadow(0 -5px 15px rgba(0,0,0,0.2));
+        }
+
+        .sign {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #ffffff 0%, #fff5f8 100%);
+            padding: 20px 50px;
+            border-radius: 25px;
+            border: 5px solid #ff85b3;
+            font-size: 32px;
+            color: #ff69b4;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+
+        .awning {
+            position: absolute;
+            top: 280px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 250px;
+            height: 40px;
+            background: repeating-linear-gradient(90deg, #ff85b3 0px, #ff85b3 25px, white 25px, white 50px);
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .door-container {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 220px;
+            height: 320px;
+            perspective: 1500px;
+        }
+
+        .door {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transform-origin: left center;
+            transition: transform 1.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .door.open {
+            transform: rotateY(-125deg);
+        }
+
+        .door-front {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffffff 0%, #fff9f0 100%);
+            border: 6px solid #ff85b3;
+            border-radius: 15px 15px 0 0;
+            backface-visibility: hidden;
+            box-shadow: inset 0 0 30px rgba(255, 182, 217, 0.3);
+        }
+
+        .door-window {
+            position: absolute;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 140px;
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe5f0 100%);
+            border: 4px solid #ff85b3;
+            border-radius: 15px;
+        }
+
+        .door-handle {
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, #ffd700 0%, #ffed4e 100%);
+            border-radius: 50%;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+            border: 2px solid #daa520;
+        }
+
+        .windows {
+            position: absolute;
+            top: 100px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 0 80px;
+        }
+
+        .window {
+            width: 140px;
+            height: 120px;
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe5f0 100%);
+            border: 6px solid #ff85b3;
+            border-radius: 20px;
+            box-shadow: inset 0 0 20px rgba(255, 182, 217, 0.5);
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            color: #ff69b4;
+            font-size: 20px;
+            animation: bounce 2s infinite;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 30px;
+            border-radius: 25px;
+            border: 3px solid #ff85b3;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-15px); }
+        }
+
+        .entrance-tunnel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: radial-gradient(ellipse at center, transparent 0%, transparent 30%, #ffb3d9 100%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1s ease;
+            z-index: 5;
+        }
+
+        .entrance-tunnel.active {
+            opacity: 1;
+        }
+
+        .interior {
+            background: linear-gradient(to bottom, #fff5f8 0%, #ffebf0 100%);
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 1.5s ease, transform 1.5s ease;
+            padding: 80px 50px 50px;
+        }
+
+        .interior.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .menu-header h1 {
+            font-size: 56px;
+            color: #ff69b4;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(255, 182, 217, 0.5);
+        }
+
+        .menu-header p {
+            font-size: 22px;
+            color: #ff85b3;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            max-width: 1400px;
+            margin: 0 auto 60px;
+            padding: 20px;
+        }
+
+        .menu-item {
+            background: linear-gradient(135deg, #ffffff 0%, #fff9f9 100%);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.2);
+            transition: all 0.4s ease;
+            border: 4px solid #ffb3d9;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-15px) rotate(3deg);
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.4);
+        }
+
+        .item-emoji {
+            font-size: 70px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .item-name {
+            font-size: 26px;
+            color: #ff69b4;
+            text-align: center;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .item-description {
+            font-size: 15px;
+            color: #666;
+            text-align: center;
+            margin-bottom: 18px;
+            line-height: 1.7;
+        }
+
+        .item-price {
+            font-size: 24px;
+            color: #ff85b3;
+            text-align: center;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ffebf0 0%, #ffd6e8 100%);
+            padding: 8px 20px;
+            border-radius: 15px;
+        }
+
+        .game-section {
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4ec 100%);
+            border-radius: 30px;
+            padding: 50px;
+            margin: 60px auto;
+            max-width: 900px;
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.3);
+            border: 5px solid #ffb3d9;
+        }
+
+        .game-header h2 {
+            font-size: 40px;
+            color: #ff69b4;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .game-header p {
+            font-size: 18px;
+            color: #ff85b3;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 25px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            background: linear-gradient(135deg, #ffebf0 0%, #ffd6e8 100%);
+            padding: 15px 30px;
+            border-radius: 15px;
+            border: 3px solid #ff85b3;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #ff85b3;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            color: #ff69b4;
+            font-weight: bold;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .game-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #fff9f9 0%, #ffebf0 100%);
+            border: 4px solid #ffb3d9;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .game-item:hover {
+            transform: scale(1.1);
+            border-color: #ff85b3;
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.4);
+        }
+
+        .game-item.matched {
+            background: linear-gradient(135deg, #98fb98 0%, #90ee90 100%);
+            border-color: #3cb371;
+            animation: match 0.6s ease;
+            pointer-events: none;
+        }
+
+        @keyframes match {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2) rotate(10deg); }
+        }
+
+        .game-item.wrong {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .game-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .game-btn {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff85b3 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            font-family: 'Comic Sans MS', cursive;
+        }
+
+        .game-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 105, 180, 0.6);
+        }
+
+        .decorative-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: fall 8s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes fall {
+            0% { opacity: 0; transform: translateY(-50px) rotate(0deg); }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(100vh) rotate(360deg); }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 50px;
+            color: #ff69b4;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="entrance-tunnel" id="entranceTunnel"></div>
+    <div class="decorative-hearts" id="hearts"></div>
+
+    <div class="scene exterior" id="exterior">
+        <div class="sun"></div>
+        
+        <div class="clouds">
+            <div class="cloud"></div>
+            <div class="cloud"></div>
+        </div>
+
+        <div class="flowers">
+            <div class="flower">🌸</div>
+            <div class="flower">🌺</div>
+            <div class="flower">🌼</div>
+            <div class="flower">🌻</div>
+        </div>
+
+        <div class="storefront">
+            <div class="roof"></div>
+            <div class="sign">Sweet Dreams Bakery ♡</div>
+            <div class="awning"></div>
+            
+            <div class="windows">
+                <div class="window"></div>
+                <div class="window"></div>
+            </div>
+
+            <div class="door-container">
+                <div class="door" id="door">
+                    <div class="door-front">
+                        <div class="door-window"></div>
+                        <div class="door-handle"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ground"></div>
+
+        <div class="scroll-hint">
+            Scroll down to enter ↓<br>
+            ✨ Magic awaits inside! ✨
+        </div>
+    </div>
+
+    <div class="scene interior" id="interior">
+        <div class="menu-header">
+            <h1>✨ Our Magical Menu ✨</h1>
+            <p>Baked with love and sprinkled with happiness! ♡</p>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item">
+                <div class="item-emoji">🧁</div>
+                <div class="item-name">Rainbow Cupcake</div>
+                <div class="item-description">Fluffy vanilla cupcake with rainbow swirl frosting</div>
+                <div class="item-price">$4.50</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-emoji">🍰</div>
+                <div class="item-name">Strawberry Cake</div>
+                <div class="item-description">Light sponge cake with fresh strawberries</div>
+                <div class="item-price">$6.00</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-emoji">🍪</div>
+                <div class="item-name">Smile Cookie</div>
+                <div class="item-description">Giant chocolate chip cookie with happy face</div>
+                <div class="item-price">$3.50</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-emoji">🍩</div>
+                <div class="item-name">Unicorn Donut</div>
+                <div class="item-description">Glazed donut with pastel sprinkles</div>
+                <div class="item-price">$3.75</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-emoji">🥐</div>
+                <div class="item-name">Cloud Croissant</div>
+                <div class="item-description">Buttery, flaky croissant</div>
+                <div class="item-price">$4.00</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-emoji">🍮</div>
+                <div class="item-name">Honey Pudding</div>
+                <div class="item-description">Creamy caramel pudding</div>
+                <div class="item-price">$5.25</div>
+            </div>
+        </div>
+
+        <div class="game-section">
+            <div class="game-header">
+                <h2>🎮 Memory Match Game 🎮</h2>
+                <p>Match the delicious treats!</p>
+            </div>
+            
+            <div class="game-stats">
+                <div class="stat">
+                    <div class="stat-label">Moves</div>
+                    <div class="stat-value" id="moves">0</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Matches</div>
+                    <div class="stat-value" id="matches">0</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Time</div>
+                    <div class="stat-value" id="timer">0:00</div>
+                </div>
+            </div>
+            
+            <div class="game-board" id="gameBoard"></div>
+            
+            <div class="game-controls">
+                <button class="game-btn" id="startBtn">Start Game</button>
+                <button class="game-btn" id="resetBtn">Reset</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            Made with ♡ at Sweet Dreams Bakery<br>
+            ✨ Where every bite is a happy moment! ✨
+        </div>
+    </div>
+
+    <script>
+        const door = document.getElementById('door');
+        const interior = document.getElementById('interior');
+        const exterior = document.getElementById('exterior');
+        const entranceTunnel = document.getElementById('entranceTunnel');
+        const heartsContainer = document.getElementById('hearts');
+
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const exteriorHeight = exterior.offsetHeight;
+            const scrollProgress = Math.min(scrolled / (exteriorHeight * 0.8), 1);
+            
+            if (scrolled > 50) {
+                door.classList.add('open');
+                entranceTunnel.classList.add('active');
+            } else {
+                door.classList.remove('open');
+                entranceTunnel.classList.remove('active');
+            }
+
+            if (scrollProgress > 0.3) {
+                const scale = 1 + (scrollProgress - 0.3) * 2;
+                exterior.style.transform = `scale(${scale})`;
+                exterior.style.filter = `blur(${(scrollProgress - 0.3) * 10}px)`;
+            }
+
+            if (scrolled > exteriorHeight * 0.4) {
+                interior.classList.add('visible');
+            }
+        });
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = ['♡', '💖', '💕'][Math.floor(Math.random() * 3)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.color = ['#ff69b4', '#ffb3d9', '#ff85b3'][Math.floor(Math.random() * 3)];
+            heartsContainer.appendChild(heart);
+            setTimeout(() => heart.remove(), 8000);
+        }
+
+        setInterval(createHeart, 800);
+
+        // Game
+        const gameBoard = document.getElementById('gameBoard');
+        const movesEl = document.getElementById('moves');
+        const matchesEl = document.getElementById('matches');
+        const timerEl = document.getElementById('timer');
+        const startBtn = document.getElementById('startBtn');
+        const resetBtn = document.getElementById('resetBtn');
+
+        const emojis = ['🧁', '🍰', '🍪', '🍩', '🥐', '🍮', '🥧', '🎂'];
+        let cards = [], flippedCards = [], matchedPairs = 0, moves = 0, seconds = 0, timerInterval;
+
+        function initGame() {
+            cards = [...emojis, ...emojis].sort(() => Math.random() - 0.5);
+            gameBoard.innerHTML = '';
+            
+            cards.forEach((emoji, i) => {
+                const card = document.createElement('div');
+                card.className = 'game-item';
+                card.dataset.emoji = emoji;
+                card.dataset.index = i;
+                card.innerHTML = '❓';
+                card.addEventListener('click', flipCard);
+                gameBoard.appendChild(card);
+            });
+
+            matchedPairs = moves = seconds = 0;
+            flippedCards = [];
+            movesEl.textContent = matchesEl.textContent = '0';
+            timerEl.textContent = '0:00';
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function flipCard(e) {
+            if (!timerInterval) {
+                timerInterval = setInterval(() => {
+                    seconds++;
+                    timerEl.textContent = `${Math.floor(seconds/60)}:${(seconds%60).toString().padStart(2,'0')}`;
+                }, 1000);
+            }
+
+            const card = e.currentTarget;
+            if (flippedCards.length >= 2 || card.classList.contains('matched') || flippedCards.includes(card)) return;
+
+            card.innerHTML = card.dataset.emoji;
+            flippedCards.push(card);
+
+            if (flippedCards.length === 2) {
+                moves++;
+                movesEl.textContent = moves;
+                
+                const [c1, c2] = flippedCards;
+                if (c1.dataset.emoji === c2.dataset.emoji) {
+                    setTimeout(() => {
+                        c1.classList.add('matched');
+                        c2.classList.add('matched');
+                        matchedPairs++;
+                        matchesEl.textContent = matchedPairs;
+                        flippedCards = [];
+                        if (matchedPairs === emojis.length) {
+                            clearInterval(timerInterval);
+                            setTimeout(() => alert(`🎉 You won!\nTime: ${timerEl.textContent}\nMoves: ${moves}`), 500);
+                        }
+                    }, 500);
+                } else {
+                    setTimeout(() => {
+                        c1.classList.add('wrong');
+                        c2.classList.add('wrong');
+                        setTimeout(() => {
+                            c1.innerHTML = c2.innerHTML = '❓';
+                            c1.classList.remove('wrong');
+                            c2.classList.remove('wrong');
+                            flippedCards = [];
+                        }, 500);
+                    }, 800);
+                }
+            }
+        }
+
+        startBtn.addEventListener('click', initGame);
+        resetBtn.addEventListener('click', initGame);
+        initGame();
+    </script>
+</body>
+</html>
